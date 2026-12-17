@@ -14,6 +14,7 @@
 
     <ItemGroup>
         <PackageReference Include="MessagePack"/>
+        <PackageReference Include="Npgsql" VersionOverride="8.0.9" />
         <PackageReference Include="OpenTelemetry" />
         <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
         <PackageReference Include="OpenTelemetry.Extensions.Hosting" />
