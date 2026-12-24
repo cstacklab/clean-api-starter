@@ -4,6 +4,8 @@ namespace CleanApiStarter.AspNetCoreDefaults;
 
 public static partial class AspNetCoreDefaultsExtensions
 {
+    private const string ApiVersionHeader = "X-Api-Version";
+
     private static void AddSecurityDefaults(this IHostApplicationBuilder builder)
     {
         builder.Services.Configure<Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerOptions>(
@@ -25,13 +27,28 @@ public static partial class AspNetCoreDefaultsExtensions
             options.DefaultApiVersion = new ApiVersion(1);
             options.AssumeDefaultVersionWhenUnspecified = true;
             options.ReportApiVersions = true;
-            options.ApiVersionReader = new HeaderApiVersionReader("X-Api-Version");
+            options.ApiVersionReader = new HeaderApiVersionReader(ApiVersionHeader);
         })
         .AddApiExplorer(options =>
         {
             options.GroupNameFormat = "'v'VVV";
-        })
-        .AddOpenApi();
+        });
+    }
+
+    private static void AddOpenApiDefaults(this IHostApplicationBuilder builder, Assembly endpointsAssembly)
+    {
+        // One document per API version. The names match the API explorer group
+        // names (GroupNameFormat above), which decide each endpoint's document.
+        IEnumerable<int> majorVersions = EndpointGroups.FindTypes(endpointsAssembly)
+            .Select(EndpointGroups.GetMajorVersion)
+            .Distinct();
+
+        foreach (int majorVersion in majorVersions)
+        {
+            builder.Services.AddOpenApi(
+                $"v{majorVersion}",
+                options => options.DescribeApiVersion(majorVersion, ApiVersionHeader));
+        }
     }
 
     private static void AddAuthenticationDefaults(this WebApplicationBuilder builder)

@@ -12,7 +12,7 @@ IResourceBuilder<PostgresServerResource> postgresServer = builder.AddPostgres("p
 IResourceBuilder<PostgresDatabaseResource> database = postgresServer.AddDatabase("postgres")
     .WithCreationScript("SELECT 1;");
 
-builder.AddProject<Projects.CleanApiStarter_Api>("api")
+builder.AddDotnetProject("api", "../CleanApiStarter.Api/CleanApiStarter.Api.csproj")
     .WithReference(database)
     .WaitFor(database);
 

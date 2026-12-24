@@ -1,6 +1,6 @@
 # CleanApiStarter
 
-`CleanApiStarter` is a Clean Architecture API starter for .NET 10, ASP.NET Core
+`CleanApiStarter` is a Clean Architecture API starter for .NET 11, ASP.NET Core
 Minimal APIs, Aspire, PostgreSQL, OpenTelemetry, JWT authentication, API
 versioning, FluentValidation, Scalar, EF Core, and automated tests.
 
@@ -101,12 +101,15 @@ the build with `error NSDEPCOP01`.
 
 ## Requirements
 
-- .NET SDK `10.0.203` or a compatible latest-feature SDK (pinned in `global.json`).
+- .NET SDK `11.0.101` or a compatible latest-feature SDK (pinned in `global.json`).
 - Docker Desktop (for integration tests and local PostgreSQL).
+- The Aspire CLI, which Aspire 17 needs to run the AppHost. It is pinned in
+  `.config/dotnet-tools.json`; `dotnet tool restore` installs it.
 
 ## Getting started
 
 ```bash
+dotnet tool restore                                # Aspire CLI, first time only
 dotnet run --project src/CleanApiStarter.AppHost   # API + PostgreSQL via Aspire
 # or
 docker compose up -d && dotnet run --project src/CleanApiStarter.Api
@@ -119,6 +122,12 @@ To generate a new project from the published template:
 ```bash
 dotnet new clean-api-starter -n MyApi
 ```
+
+### .NET versions
+
+The template's major version matches the .NET version it targets. `main` is on
+.NET 11 (`11.x`); [`release/net10`](https://github.com/cstacklab/clean-api-starter/tree/release/net10)
+keeps the .NET 10 version (`10.x`) and receives security and critical fixes.
 
 ## Contributing
 

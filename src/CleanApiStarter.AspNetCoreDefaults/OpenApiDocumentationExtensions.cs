@@ -10,7 +10,6 @@ public static class OpenApiDocumentationExtensions
         }
 
         app.MapOpenApi()
-            .WithDocumentPerVersion()
             .AllowAnonymous();
 
         app.MapScalarApiReference(options =>

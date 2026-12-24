@@ -9,7 +9,7 @@ for the reasoning.
 
 ## Prerequisites
 
-- **.NET SDK** matching [global.json](global.json) (10.0.2xx; `rollForward:
+- **.NET SDK** matching [global.json](global.json) (11.0.1xx; `rollForward:
   latestFeature` applies).
 - **Docker** — required for the integration tests (Testcontainers) and local
   PostgreSQL.
@@ -27,8 +27,12 @@ To run the API locally via Aspire (starts PostgreSQL with the schema applied, pl
 pgAdmin):
 
 ```bash
+dotnet tool restore # Aspire CLI, first time only
 dotnet run --project src/CleanApiStarter.AppHost
 ```
+
+Keep `aspire.cli` last in `.config/dotnet-tools.json`: with .NET SDK 11.0.101 a
+first-time `dotnet tool restore` fails when it is listed before another tool.
 
 Alternatively, start PostgreSQL with `docker compose up -d` and run
 `src/CleanApiStarter.Api` directly.
@@ -38,6 +42,8 @@ Alternatively, start PostgreSQL with `docker compose up -d` and run
 1. Branch from `main` (convention: `feature/<issue-number>-short-description`).
 2. Keep changes focused; unrelated refactoring belongs in its own PR.
 3. Open a pull request against `main`. CI must pass before review.
+4. Security and critical fixes that also affect .NET 10 are cherry-picked to
+   `release/net10`.
 
 Working in Claude Code? This repo ships project skills in
 [`.claude/skills/`](.claude/skills/) — run `/add-endpoint` or `/add-migration`
