@@ -1,11 +1,11 @@
+using System.Globalization;
+
 using Microsoft.AspNetCore.Authorization;
 
 namespace CleanApiStarter.AspNetCoreDefaults;
 
 public static partial class AspNetCoreDefaultsExtensions
 {
-    private const string ApiVersionHeader = "X-Api-Version";
-
     private static void AddSecurityDefaults(this IHostApplicationBuilder builder)
     {
         builder.Services.Configure<Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerOptions>(
@@ -27,7 +27,7 @@ public static partial class AspNetCoreDefaultsExtensions
             options.DefaultApiVersion = new ApiVersion(1);
             options.AssumeDefaultVersionWhenUnspecified = true;
             options.ReportApiVersions = true;
-            options.ApiVersionReader = new HeaderApiVersionReader(ApiVersionHeader);
+            options.ApiVersionReader = new HeaderApiVersionReader("X-Api-Version");
         })
         .AddApiExplorer(options =>
         {
@@ -45,9 +45,13 @@ public static partial class AspNetCoreDefaultsExtensions
 
         foreach (int majorVersion in majorVersions)
         {
-            builder.Services.AddOpenApi(
-                $"v{majorVersion}",
-                options => options.DescribeApiVersion(majorVersion, ApiVersionHeader));
+            builder.Services.AddOpenApi($"v{majorVersion}", options =>
+                options.AddDocumentTransformer((document, _, _) =>
+                {
+                    document.Info.Version = majorVersion.ToString(CultureInfo.InvariantCulture);
+
+                    return Task.CompletedTask;
+                }));
         }
     }
 
