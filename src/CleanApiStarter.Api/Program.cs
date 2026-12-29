@@ -1,6 +1,6 @@
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
-builder.AddAspNetCoreDefaults();
+builder.AddAspNetCoreDefaults(Assembly.GetExecutingAssembly());
 
 builder.Services.AddAppSettings(builder.Configuration);
 builder.Services.AddJwtBearerOptions();

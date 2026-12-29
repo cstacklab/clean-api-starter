@@ -2,7 +2,9 @@ namespace CleanApiStarter.AspNetCoreDefaults;
 
 public static partial class AspNetCoreDefaultsExtensions
 {
-    public static WebApplicationBuilder AddAspNetCoreDefaults(this WebApplicationBuilder builder)
+    public static WebApplicationBuilder AddAspNetCoreDefaults(
+        this WebApplicationBuilder builder,
+        Assembly endpointsAssembly)
     {
         builder.Host.UseDefaultServiceProvider((_, options) =>
         {
@@ -14,6 +16,7 @@ public static partial class AspNetCoreDefaultsExtensions
         builder.AddSecurityDefaults();
         builder.AddProblemDetailsDefaults();
         builder.AddApiVersioningDefaults();
+        builder.AddOpenApiDefaults(endpointsAssembly);
         builder.AddAuthenticationDefaults();
         builder.AddResponseCompressionDefaults();
         builder.AddHttpLoggingDefaults();

@@ -3,13 +3,15 @@
     <PropertyGroup>
         <RootNamespace>CleanApiStarter.AspNetCoreDefaults</RootNamespace>
         <AssemblyName>CleanApiStarter.AspNetCoreDefaults</AssemblyName>
+        <!-- AV0029/AV0030 suggest Asp.Versioning.OpenApi, which does not support
+             Microsoft.OpenApi 3 (.NET 11) yet: dotnet/aspnet-api-versioning#1239 -->
+        <NoWarn>$(NoWarn);AV0029;AV0030</NoWarn>
     </PropertyGroup>
 
     <ItemGroup>
         <FrameworkReference Include="Microsoft.AspNetCore.App"/>
         <PackageReference Include="Asp.Versioning.Http"/>
         <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer"/>
-        <PackageReference Include="Asp.Versioning.OpenApi"/>
         <PackageReference Include="FluentValidation"/>
         <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer"/>
         <PackageReference Include="Microsoft.AspNetCore.OpenApi"/>
@@ -24,9 +26,7 @@
         <PackageReference Include="OpenTelemetry.Instrumentation.Http"/>
         <PackageReference Include="OpenTelemetry.Instrumentation.Runtime"/>
     </ItemGroup>
-    <!-- Explicitly updated packages due to known issues -->
     <ItemGroup>
-        <PackageReference Include="Microsoft.OpenApi"/>
         <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
     </ItemGroup>
 

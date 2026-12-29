@@ -1,3 +1,5 @@
+using System.Globalization;
+
 using Microsoft.AspNetCore.Authorization;
 
 namespace CleanApiStarter.AspNetCoreDefaults;
@@ -30,8 +32,27 @@ public static partial class AspNetCoreDefaultsExtensions
         .AddApiExplorer(options =>
         {
             options.GroupNameFormat = "'v'VVV";
-        })
-        .AddOpenApi();
+        });
+    }
+
+    private static void AddOpenApiDefaults(this IHostApplicationBuilder builder, Assembly endpointsAssembly)
+    {
+        // One document per API version. The names match the API explorer group
+        // names (GroupNameFormat above), which decide each endpoint's document.
+        IEnumerable<int> majorVersions = EndpointGroups.FindTypes(endpointsAssembly)
+            .Select(EndpointGroups.GetMajorVersion)
+            .Distinct();
+
+        foreach (int majorVersion in majorVersions)
+        {
+            builder.Services.AddOpenApi($"v{majorVersion}", options =>
+                options.AddDocumentTransformer((document, _, _) =>
+                {
+                    document.Info.Version = majorVersion.ToString(CultureInfo.InvariantCulture);
+
+                    return Task.CompletedTask;
+                }));
+        }
     }
 
     private static void AddAuthenticationDefaults(this WebApplicationBuilder builder)

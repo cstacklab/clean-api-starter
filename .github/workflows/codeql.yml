@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - release/**
   schedule:
     - cron: '00 0 * * 1'
 

@@ -4,13 +4,9 @@ public static class WebApplicationExtensions
 {
     public static WebApplication MapEndpoints(this WebApplication app, Assembly assembly)
     {
-        IEnumerable<Type> endpointGroupTypes = assembly.GetExportedTypes()
-            .Where(type => type is { IsAbstract: false, IsInterface: false }
-                && type.IsAssignableTo(typeof(IEndpointGroup)));
-
-        foreach (Type type in endpointGroupTypes)
+        foreach (Type type in EndpointGroups.FindTypes(assembly))
         {
-            ApiVersion apiVersion = GetApiVersion(type);
+            ApiVersion apiVersion = new(EndpointGroups.GetMajorVersion(type));
             string groupName = type.Name;
             string routePrefix = type.GetProperty(nameof(IEndpointGroup.RoutePrefix))?.GetValue(null) as string
                 ?? $"/api/{groupName}";
@@ -29,12 +25,5 @@ public static class WebApplicationExtensions
         }
 
         return app;
-    }
-
-    private static ApiVersion GetApiVersion(Type endpointGroupType)
-    {
-        int majorVersion = endpointGroupType.GetProperty(nameof(IEndpointGroup.MajorVersion))?.GetValue(null) as int? ?? 1;
-
-        return new ApiVersion(majorVersion);
     }
 }
